@@ -5,6 +5,10 @@
 
 This is a [DITA-OT Plug-in](https://www.dita-ot.org/plugins) which creates a set of output files suitable for use with LLMs (Large Language Models), following the [/llms.txt specification](https://llmstxt.org).
 
+The transform is an extension of the existing DITA-OT markdown plug-in (`org.lwdita`) and creates:
+- A well-formatted `llms.txt` file containing the TOC of the map, automatically enriched with `<shortdesc>` elements.
+- A consolidated `llms-full.txt` containing the full concatenated markdown content of all the referenced topics in map order.
+
 ### Sample `llms.txt` File
 
 ```markdown
@@ -14,10 +18,10 @@ This is a [DITA-OT Plug-in](https://www.dita-ot.org/plugins) which creates a set
 
 # LLM Text Plug-in
 
--   [abstract](topic0.html.md) - This is the short description for the abstract.
+-   [abstract](topic0.md) - This is the short description for the abstract.
 -   LLM Text
-    -   [topic 1](topic1.html.md) - This is the short description for topic 1.
-    -   [topic 2](topic2.html.md)
+    -   [topic 1](topic1.md) - This is the short description for topic 1.
+    -   [topic 2](topic2.md)
 ```
 
 <details>

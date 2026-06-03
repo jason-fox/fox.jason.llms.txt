@@ -6,8 +6,8 @@
 
   <target name="dita2llms.txt.init">
     <!-- Default TOC file name and extension if not set -->
-    <property name="args.markdown.toc" value="index"/>
-    <property name="out.ext" value=".html.md"/>
+    <property name="args.markdown.toc" value="llms.txt"/>
+    <property name="out.ext" value=".md"/>
 
     <!-- Override TOC generation to use custom stylesheet that appends shortdesc -->
     <property name="args.markdown.toc.xsl" location="${dita.plugin.fox.jason.llm.txt.dir}/xsl/map2llmstxt-cover.xsl"/>
@@ -37,6 +37,16 @@
       <file file="${user.llms.template}" if:set="user.llms.template"/>
       <file file="${toc.file}"/>
     </concat>
+    <delete file="${toc.file}" if:set="toc.file.exists"/>
+
+    <xslt in="${dita.temp.dir}/${user.input.file}"
+          out="${dita.output.dir}/llms-full.txt"
+          style="${dita.plugin.fox.jason.llm.txt.dir}/xsl/map2llms-full.xsl"
+          if:set="toc.file.exists">
+      <param name="OUTDIR" expression="${dita.output.dir}"/>
+      <param name="TEMPLATE" expression="${user.llms.template}" if:set="user.llms.template"/>
+      <xmlcatalog refid="dita.catalog"/>
+    </xslt>
   </target>
 
 </project>
