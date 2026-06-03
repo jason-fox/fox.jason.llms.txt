@@ -1,6 +1,6 @@
 # llms.txt Plugin for DITA-OT
 
-[![license](https://img.shields.io/github/license/jason-fox/fox.jason.llm.txt.svg)](http://www.apache.org/licenses/LICENSE-2.0)
+[![license](https://img.shields.io/github/license/jason-fox/fox.jason.llms.txt.svg)](http://www.apache.org/licenses/LICENSE-2.0)
 [![DITA-OT 4.2](https://img.shields.io/badge/DITA--OT-4.2-green.svg)](http://www.dita-ot.org/4.2)
 
 This is a [DITA-OT Plug-in](https://www.dita-ot.org/plugins) which creates a set of output files suitable for use with LLMs (Large Language Models), following the [/llms.txt specification](https://llmstxt.org).
