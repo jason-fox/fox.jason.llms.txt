@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--ant-->
+<project name="fox.jason.llm.txt" xmlns:if="ant:if">
+
+  <target name="dita2llms.txt" depends="dita2llms.txt.init, dita2markdown_github, llms.txt"/>
+
+  <target name="dita2llms.txt.init">
+    <!-- Default TOC file name and extension if not set -->
+    <property name="args.markdown.toc" value="index"/>
+    <property name="out.ext" value=".html.md"/>
+
+    <!-- Override TOC generation to use custom stylesheet that appends shortdesc -->
+    <property name="args.markdown.toc.xsl" location="${dita.plugin.fox.jason.llm.txt.dir}/xsl/map2llmstxt-cover.xsl"/>
+
+    <!-- Handle args.llms.template -->
+    <dirname property="args.input.dir" file="${args.input}"/>
+    <condition property="user.llms.template" value="${args.input.dir}/${args.llms.template}">
+      <and>
+        <available file="${args.input.dir}/${args.llms.template}" type="file"/>
+        <isset property="args.llms.template"/>
+      </and>
+    </condition>
+    <condition property="user.llms.template" value="${args.llms.template}">
+      <and>
+        <available file="${args.llms.template}" type="file"/>
+        <isset property="args.llms.template"/>
+      </and>
+    </condition>
+  </target>
+
+  <target name="llms.txt">
+    <property name="toc.file" value="${dita.output.dir}/${args.markdown.toc}${out.ext}"/>
+
+    <available file="${toc.file}" property="toc.file.exists"/>
+
+    <concat destfile="${dita.output.dir}/llms.txt" overwrite="true" if:set="toc.file.exists">
+      <file file="${user.llms.template}" if:set="user.llms.template"/>
+      <file file="${toc.file}"/>
+    </concat>
+  </target>
+
+</project>

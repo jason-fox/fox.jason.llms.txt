@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="dita-ot/plugin.rnc" type="application/relax-ng-compact-syntax"?>
+<plugin id="fox.jason.llm.txt" version="1.0.0">
+	<require plugin="org.lwdita"/>
+	<feature extension="ant.import" file="build_dita2llm.txt.xml"/>
+
+	<transtype abstract="false" desc="llms.txt" name="llms.txt">
+		<param
+      name="args.llms.template"
+      desc="Specifies a template llms.txt file to prepend"
+      type="file"
+    />
+	</transtype>
+</plugin>
