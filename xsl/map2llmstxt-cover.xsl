@@ -4,7 +4,7 @@
                 version="2.0">
 
   <!-- Import the base cover transformation stylesheets from lwdita -->
-  <xsl:import href="../../org.lwdita/xsl/map2markdown-cover.xsl"/>
+  <xsl:import href="plugin:org.lwdita:xsl/map2markdown-cover.xsl"/>
 
   <!-- Override the topicref template in mode="toc" to append shortdesc if available -->
   <xsl:template match="*[contains(@class, ' map/topicref ')]
